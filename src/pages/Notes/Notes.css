@@ -1,0 +1,122 @@
+.notes-content {
+  padding: 24px 32px;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.notes-count {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.note-card {
+  padding: 20px;
+  min-height: 120px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+}
+
+.note-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.note-content {
+  font-size: 0.85rem;
+  color: #1a1a1a;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  flex: 1;
+}
+
+.note-actions {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  gap: 6px;
+}
+
+.note-card:hover .note-actions {
+  display: flex;
+}
+
+.note-action-btn {
+  background: rgba(0, 0, 0, 0.12);
+  border: none;
+  color: #1a1a1a;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.note-action-btn:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Color options */
+.color-picker {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.color-option {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+}
+
+.color-option.selected {
+  border-color: #333;
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .notes-content {
+    padding: 16px;
+  }
+
+  .notes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+}

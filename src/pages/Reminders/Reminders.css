@@ -1,0 +1,124 @@
+.reminders-content {
+  padding: 24px 32px;
+}
+
+.reminders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reminders-count {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.reminders-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.reminders-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.reminders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reminder-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.reminder-card:hover {
+  background: var(--bg-hover);
+}
+
+.reminder-card.completed {
+  opacity: 0.5;
+}
+
+.reminder-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin-top: 2px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.reminder-checkbox:hover {
+  border-color: var(--accent);
+}
+
+.reminder-checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  font-size: 0.7rem;
+}
+
+.reminder-card-content {
+  flex: 1;
+}
+
+.reminder-card-title {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.reminder-card.completed .reminder-card-title {
+  text-decoration: line-through;
+}
+
+.reminder-card-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.reminder-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1024px) {
+  .reminders-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .reminders-content {
+    padding: 16px;
+  }
+
+  .reminders-wrapper {
+    gap: 16px;
+  }
+
+  .reminder-card {
+    padding: 12px 16px;
+  }
+}
